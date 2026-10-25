@@ -38,8 +38,8 @@ export default function Hero() {
 
           <motion.ul {...rise(0.3)} className="mt-4 grid gap-1.5 text-sm font-medium" aria-label="Highlights">
             {site.proof.map((p) => (
-              <li key={p} className="inline-flex items-center gap-1.5">
-                <CheckIcon className="h-4 w-4 text-muted" />
+              <li key={p} className="flex items-start gap-1.5">
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
                 {p}
               </li>
             ))}
