@@ -19,11 +19,11 @@ All text on the site (about, experience, projects, achievements, links) lives in
 src/content/site.ts
 ```
 
-Colours are defined once in `src/app/globals.css` (light values under `:root`, dark values under `.dark`). Dark mode is the default; the sun/moon button in the nav switches to light and remembers the choice.
+Colours are defined once in `src/app/globals.css` (light values under `:root`, dark values under `.dark`). Light mode is the default; the sun/moon button in the nav switches to dark and remembers the choice.
 
-## Résumé PDF
+## Resume PDF
 
-The "Résumé" button links to `public/resume.pdf` (the public version, without a phone number). Replace that file to update it.
+The "Resume" button links to `public/resume.pdf` (the public version, without a phone number). Replace that file to update it.
 
 ## Build
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useSyncExternalStore } from "react";
 import { MoonIcon, SunIcon } from "./Icons";
 
@@ -13,8 +14,8 @@ function subscribe(onChange: () => void) {
 const isDarkNow = () => document.documentElement.classList.contains("dark");
 
 export default function ThemeToggle() {
-  // Server render assumes dark (the default), then syncs with the real class.
-  const dark = useSyncExternalStore(subscribe, isDarkNow, () => true);
+  // Server render assumes light (the default), then syncs with the real class.
+  const dark = useSyncExternalStore(subscribe, isDarkNow, () => false);
 
   function toggle() {
     const next = !dark;
@@ -31,10 +32,20 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Light mode" : "Dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+      className="btn-secondary inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md"
     >
-      {dark ? <SunIcon /> : <MoonIcon />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={dark ? "sun" : "moon"}
+          initial={{ rotate: -90, opacity: 0 }}
+          animate={{ rotate: 0, opacity: 1 }}
+          exit={{ rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {dark ? <SunIcon /> : <MoonIcon />}
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 }

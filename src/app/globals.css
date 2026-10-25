@@ -3,7 +3,7 @@
 /* Dark mode follows the `dark` class on <html>, not the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette: edit colours here only. Light values first, dark (default) below. */
+/* Palette: edit colours here only. Light (default) under :root, dark under .dark. */
 :root {
   --bg: #fbf7f0;
   --surface: #ffffff;
@@ -11,8 +11,11 @@
   --text: #292524;
   --muted: #78716c;
   --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-soft: #e0e7ff;
   --on-accent: #ffffff;
+  --edge: #292524;
+  --shadow: #292524;
+  --dot: rgba(41, 37, 36, 0.08);
   color-scheme: light;
 }
 
@@ -23,8 +26,11 @@
   --text: #f5f5f4;
   --muted: #a8a29e;
   --accent: #818cf8;
-  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-soft: #312e81;
   --on-accent: #1c1917;
+  --edge: #a8a29e;
+  --shadow: #818cf8;
+  --dot: rgba(245, 245, 244, 0.05);
   color-scheme: dark;
 }
 
@@ -37,12 +43,64 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-edge: var(--edge);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Outlined block with a hard offset shadow (featured cards). */
+@utility brut {
+  border: 2px solid var(--edge);
+  box-shadow: 3px 3px 0 0 var(--shadow);
+}
+
+@utility dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Button system. Primary: solid violet, small offset. Secondary: outlined, no offset. Icon: quiet outline. */
+@utility btn-primary {
+  border: 1.5px solid var(--edge);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 2px 2px 0 0 var(--shadow);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--shadow);
+  }
+  &:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 var(--shadow);
+  }
+}
+
+@utility btn-secondary {
+  border: 1.5px solid var(--edge);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -52,7 +110,9 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--text);
 }
 
