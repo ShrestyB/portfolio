@@ -79,7 +79,7 @@ export const site = {
     {
       path: "/now",
       body: `{
-  "building": "platform modules",
+  "building": "Mindspark 4.0",
   "open_to": "opportunities"
 }`,
     },
@@ -126,12 +126,15 @@ export const site = {
     linkedinLabel: "linkedin.com/in/shresty-bohra",
   },
 
-  nav: [
-    { label: "Impact", href: "#impact" },
-    { label: "Experience", href: "#experience" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
+  // One full-screen scene each, in this order. `id` is also the #link for that scene.
+  scenes: [
+    { id: "top", label: "Hello" },
+    { id: "impact", label: "Impact" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Skills" },
+    { id: "background", label: "Background" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
   ],
 
   // Shown under the employer when several roles are grouped.
@@ -153,11 +156,12 @@ export const site = {
 
   experience: [
     {
-      title: "Software Development Engineer II, Backend Platform",
+      title: "Software Development Engineer II",
       company: "Educational Initiatives",
       location: "Ahmedabad, India",
       dates: "Sep 2026 – Present",
       points: [
+        "Building the teacher interface of Mindspark 4.0, the company’s flagship adaptive-learning product, end to end; currently developing its backend APIs.",
         "De-duplicated production user identities (110+ people holding 250+ separate logins), consolidating each onto one surviving account and remapping their content, orders, leads and school associations.",
       ],
       tech: ["PostgreSQL", "Data migration"],

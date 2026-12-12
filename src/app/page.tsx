@@ -1,39 +1,32 @@
-import BackToTop from "@/components/BackToTop";
-import Contact from "@/components/Contact";
-import Experience from "@/components/Experience";
-import Hero from "@/components/Hero";
-import Nav from "@/components/Nav";
-import Projects from "@/components/Projects";
-import SkillsBackground from "@/components/SkillsBackground";
-import { site } from "@/content/site";
+import Chrome from "@/components/deck/Chrome";
+import DeckProvider from "@/components/deck/Deck";
+import Cursor from "@/components/fx/Cursor";
+import Intro from "@/components/fx/Intro";
+import Background from "@/components/scenes/Background";
+import Contact from "@/components/scenes/Contact";
+import Experience from "@/components/scenes/Experience";
+import Hello from "@/components/scenes/Hello";
+import Impact from "@/components/scenes/Impact";
+import Projects from "@/components/scenes/Projects";
+import Skills from "@/components/scenes/Skills";
 
+// The site is a run of full-screen scenes. On big screens they play one at a time (see deck/Deck.tsx);
+// on phones and with reduced motion they stack into a normal scrolling page.
 export default function Home() {
   return (
-    <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
-      >
-        Skip to content
-      </a>
-      <Nav />
-      <main id="main">
-        <Hero />
+    <DeckProvider>
+      <Chrome />
+      <main id="main" className="deck-stage">
+        <Hello />
+        <Impact />
         <Experience />
-        <SkillsBackground />
+        <Skills />
+        <Background />
         <Projects />
-      </main>
-      {/* Closing band: the `dark` class swaps in the dark palette here, so the page ends on a strong contrast. */}
-      <div className="dark dots bg-bg text-ink">
         <Contact />
-        <footer className="border-t-2 border-line">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-8 font-mono text-xs text-muted sm:px-6 lg:px-10">
-            <p>{site.footer}</p>
-            <p>Built with Next.js and Tailwind</p>
-          </div>
-        </footer>
-      </div>
-      <BackToTop />
-    </>
+      </main>
+      <Intro />
+      <Cursor />
+    </DeckProvider>
   );
 }

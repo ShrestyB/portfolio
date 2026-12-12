@@ -1,8 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useRef } from "react";
+import { useShown } from "./deck/Deck";
 
-// Fades and slides its children in the first time they scroll into view.
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Fades and slides its children in. In the deck it replays each time its scene comes back on screen.
 export default function Reveal({
   children,
   className,
@@ -16,13 +20,19 @@ export default function Reveal({
   x?: number;
   y?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useShown(ref);
   return (
     <motion.div
+      ref={ref}
+      data-reveal
       className={className}
       initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      animate={
+        shown
+          ? { opacity: 1, x: 0, y: 0, transition: { duration: 0.7, delay: 0.15 + delay, ease: EASE } }
+          : { opacity: 0, x, y, transition: { duration: 0 } }
+      }
     >
       {children}
     </motion.div>

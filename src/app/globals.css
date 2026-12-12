@@ -3,34 +3,57 @@
 /* Dark mode follows the `dark` class on <html>, not the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette: edit colours here only. Light (default) under :root, dark under .dark. */
+/* Palette (olive and camel, chosen 11 Dec): edit colours here only. Light under :root, dark under .dark.
+   Olive does the work (buttons, links, featured cards); camel (--pop, --shadow, --blade) is the contrast
+   colour and never carries text on the light background. */
 :root {
-  --bg: #fbf7f0;
+  --bg: #f7efe3;
   --surface: #ffffff;
-  --border: #e7e0d5;
-  --text: #292524;
-  --muted: #78716c;
-  --accent: #4f46e5;
-  --accent-soft: #e0e7ff;
+  --border: #e6d6bf;
+  --text: #1f2a14;
+  --muted: #4b5540;
+  --accent: #4a5d23;
+  --accent-2: var(--accent);
+  --accent-soft: #efe0c9;
+  /* Cards: face, hover, and the backs of the Impact flip cards (Ownership: pale sage; Outcome: white). */
+  --card: #ffffff;
+  --card-hover: #efe0c9;
+  --card-back: #e2e9cf;
+  --card-back-featured: #ffffff;
+  --pop: #a87b45;
+  --blade: #c19a6b;
   --on-accent: #ffffff;
-  --edge: #292524;
-  --shadow: #292524;
-  --dot: rgba(41, 37, 36, 0.08);
+  --edge: #1f2a14;
+  --shadow: #a87b45;
+  --dot: rgba(31, 42, 20, 0.1);
+  --glow: linear-gradient(transparent, transparent);
+  --intro-bg: #141a12;
+  --intro-text: #f2ead8;
+  --intro-muted: #b5c98a;
+  --intro-accent: #d4ac7c;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #1c1917;
-  --surface: #292524;
-  --border: #44403c;
-  --text: #f5f5f4;
-  --muted: #a8a29e;
-  --accent: #818cf8;
-  --accent-soft: #312e81;
-  --on-accent: #1c1917;
-  --edge: #a8a29e;
-  --shadow: #818cf8;
-  --dot: rgba(245, 245, 244, 0.05);
+  --bg: #141a12;
+  --surface: #1d2619;
+  --border: #34422b;
+  --text: #f2ead8;
+  --muted: #bfc4ad;
+  --accent: #b5c98a;
+  --accent-2: var(--accent);
+  --accent-soft: #3a2f22;
+  --card: #3a2f22;
+  --card-hover: #4a3b2a;
+  --card-back: #1d2619;
+  --card-back-featured: #1d2619;
+  --pop: #d4ac7c;
+  --blade: #d4ac7c;
+  --on-accent: #141a12;
+  --edge: #6b7d4a;
+  --shadow: #d4ac7c;
+  --dot: rgba(242, 234, 216, 0.05);
+  --glow: linear-gradient(transparent, transparent);
   color-scheme: dark;
 }
 
@@ -42,6 +65,11 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-pop: var(--pop);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-card-back: var(--card-back);
+  --color-card-back-featured: var(--card-back-featured);
   --color-on-accent: var(--on-accent);
   --color-edge: var(--edge);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -55,14 +83,29 @@
 }
 
 @utility dots {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: var(--glow), radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    22px 22px;
+}
+
+/* Brand fill and brand text: a gradient from --accent to --accent-2 (flat on the current theme). */
+@utility bg-brand {
+  background-color: var(--accent);
+  background-image: linear-gradient(120deg, var(--accent) 15%, var(--accent-2));
+}
+@utility text-brand {
+  background-image: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Button system. Primary: solid violet, small offset. Secondary: outlined, no offset. Icon: quiet outline. */
 @utility btn-primary {
   border: 1.5px solid var(--edge);
-  background: var(--accent);
+  background-color: var(--accent);
+  background-image: linear-gradient(120deg, var(--accent) 15%, var(--accent-2));
   color: var(--on-accent);
   box-shadow: 2px 2px 0 0 var(--shadow);
   transition:
@@ -100,7 +143,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,4 +163,234 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ───────── Scenes ───────── */
+
+/* Big screens with motion allowed: one full-screen scene at a time. Keep in step with DECK_QUERY in deck/Deck.tsx. */
+@custom-variant deck {
+  @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    &:where(.hydrated *) {
+      @slot;
+    }
+  }
+}
+
+/* Short laptop screens in the deck: scenes drop secondary lines so nothing reaches the bottom controls. */
+@custom-variant short {
+  @media (min-width: 1024px) and (max-height: 780px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* Applied only once the page's JavaScript is running (`hydrated` on <html>), so if it ever fails to load,
+   visitors still get the normal scrolling page instead of being stuck on the first scene. */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  html.hydrated,
+  html.hydrated body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html.hydrated .deck-stage {
+    position: relative;
+    height: 100svh;
+  }
+  html.hydrated .scene {
+    position: absolute;
+    inset: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+  html.hydrated .scene:not([data-active="true"]) {
+    visibility: hidden;
+  }
+}
+
+/* Safety net: anything that animates in (data-reveal) shows up on its own after 2s if JavaScript never
+   starts, and rolling numbers show their real value instead of 0. */
+html:not(.hydrated) [data-reveal] {
+  animation: reveal-failsafe 0.6s ease 2s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html:not(.hydrated) .odo-col {
+  display: none;
+}
+html:not(.hydrated) .odo-ph {
+  visibility: visible;
+}
+
+/* Giant outlined numbers and years behind the content. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border);
+}
+
+/* Intro curtain: pure CSS, so it always finishes (about 2s) even without JavaScript.
+   Hidden on return visits in the same tab and for reduced motion. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  cursor: pointer;
+  animation: intro-done 0s linear 2.1s forwards;
+}
+html.intro-seen .intro {
+  display: none;
+}
+.intro-top,
+.intro-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--intro-bg);
+}
+.intro-top {
+  top: 0;
+  animation: intro-up 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.1s forwards;
+}
+.intro-bot {
+  bottom: 0;
+  animation: intro-down 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.1s forwards;
+}
+.intro-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: var(--intro-text);
+  animation: intro-fade 0.3s ease 1s forwards;
+}
+.intro-name {
+  display: flex;
+  overflow: hidden;
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.intro-name span {
+  display: inline-block;
+  white-space: pre;
+  transform: translateY(110%);
+  animation: intro-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-skip,
+.intro-skip .intro-top,
+.intro-skip .intro-bot,
+.intro-skip .intro-inner {
+  animation-delay: 0s !important;
+}
+.intro-skip {
+  animation-delay: 1s !important;
+}
+@keyframes intro-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes intro-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Custom cursor (mouse only, added by fx/Cursor.tsx). */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  transition:
+    width 250ms ease,
+    height 250ms ease,
+    margin 250ms ease,
+    background-color 250ms ease;
+}
+.cursor-ring span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-accent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  white-space: nowrap;
+}
+.cursor-ring.is-hover {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+}
+.cursor-ring.is-big {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--accent);
+}
+.cursor-ring.is-big span {
+  opacity: 1;
+}
+html:not(.has-cursor) .cursor-layer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
 }
